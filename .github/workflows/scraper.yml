@@ -7,7 +7,7 @@ on:
 
 jobs:
   scrape-and-notify:
-    runs_on: ubuntu-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
