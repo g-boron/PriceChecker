@@ -1,6 +1,8 @@
 import logging
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import (
+  sync_playwright, TimeoutError as PlaywrightTimeoutError
+)
 
 logger = logging.getLogger("script.job")
 
@@ -20,12 +22,19 @@ def scrape_page(product_name: str, url: str, selector: str) -> float:
       )
     )
     page = context.new_page()
-    page.goto(url, wait_until="domcontentloaded", timeout=20000)
-    page.wait_for_timeout(1500)
-    locator = page.locator(selector=selector).first
-    locator.wait_for(state="attached", timeout=10000)
-    price = float(locator.inner_text())
-    logger.info(f"Found price: {price}")
-    browser.close()
+    try:
+      page.goto(url, wait_until="domcontentloaded", timeout=20000)
+      page.wait_for_timeout(1500)
+      locator = page.locator(selector=selector).first
+      locator.wait_for(state="attached", timeout=10000)
+      price = float(locator.inner_text())
+      logger.info(f"Found price: {price}")
+    except PlaywrightTimeoutError:
+      logger.error(f"Page title during error: {page.title()}")
+      logger.error(f"Current url: {page.url}")
+      page.screenshot(path="debug.png", full_page=True)
+      raise
+    finally:
+      browser.close()
 
   return price
