@@ -1,0 +1,8 @@
+pages: [
+  {
+    product_name: AirPods Pro,
+    url: https://www.mediaexpert.pl/telewizory-i-rtv/sluchawki/wszystkie-sluchawki/sluchawki-bluetooth-apple-airpods-pro-3,
+    selector: "#section_offer-available > div.price-box > div.price-box-top > div > div > div > span.whole",
+    alert_threshold: 950
+  }
+]
