@@ -31,7 +31,7 @@ jobs:
                   SMTP_USER: ${{ secrets.SMTP_USER }}
                   SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
                   ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
-              run: python main.py
+              run: xvfb-run --auto-servernum python main.py
 
             - name: Upload debug screenshot on failure
               if: failure()
