@@ -20,7 +20,9 @@ def main() -> None:
 
   scrapped_values = []
   for page in config["pages"]:
-    price = scrape_page(page["product_name"], page["url"], page["selector"])
+    price = scrape_page(
+      page["product_name"], page["url"], page["selector"], page["shop_url"]
+    )
     scrapped_values.append({
       "product_name": page["product_name"],
       "price": price,
