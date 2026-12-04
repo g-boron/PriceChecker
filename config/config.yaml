@@ -1,7 +1,7 @@
 pages: [
   {
     product_name: AirPods Pro,
-    url: "https://www.ceneo.pl/187595793?srsltid=AY6E962qe5sb-NUIwGP--IP8RPjHFGw28_MtEOQhL_Qv8Mqj5Up28OTY",
+    url: "https://www.ceneo.pl/187595793",
     selector: "#click > div:nth-child(2) > section.product-offers.product-offers--bidding.js_async-offers-section-bidding > ul li",
     shop_url: mediaexpert.pl,
     alert_threshold: 950
