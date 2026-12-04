@@ -23,6 +23,7 @@ def scrape_page(
       page.goto(url, wait_until="domcontentloaded", timeout=20000)
       page.wait_for_timeout(1500)
       items = page.locator(selector=selector).all()
+      page.screenshot(path="debug.png", full_page=True)
       logger.info(len(items))
       price = None
       for item in items:
