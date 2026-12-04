@@ -15,6 +15,7 @@ def scrape_page(
   import requests
   from bs4 import BeautifulSoup
   response = requests.get(url)
+  logger.info(response.text[:3000])
   soup = BeautifulSoup(response.text, "html.parser")
   elements = soup.select(selector)
   logger.info(soup.title.get_text())
