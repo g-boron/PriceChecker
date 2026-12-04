@@ -12,6 +12,21 @@ def scrape_page(
   product_name: str, url: str, selector: str, shop_url: str
 ) -> float:
   logger.info(f"Product: {product_name}, url: {url}, shop_url: {shop_url}")
+  import requests
+  from bs4 import BeautifulSoup
+  response = requests.get(url)
+  soup = BeautifulSoup(response.text, "html.parser")
+  elements = soup.select(selector)
+  logger.info(soup.title.get_text())
+  logger.info(len(elements))
+  for element in elements:
+    shop = element["data-shopurl"]
+    logger.info(shop)
+    if shop == shop_url:
+      price = element["data-price"]
+      break
+  logger.info(price)
+  raise
   with sync_playwright() as p:
     browser = p.chromium.launch(
       headless=False,
